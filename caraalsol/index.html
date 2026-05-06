@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GLOW STOP - Cuidado facial anti-acné y protección solar. Productos efectivos para brotes de acne con tonos adaptables.">
+  <title>GLOW STOP | Cuidado Facial Anti-Acné + Protección Solar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo" aria-label="GLOW STOP - Ir al inicio">
+        <svg class="logo-icon" viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="27" fill="none" stroke="#4CAF50" stroke-width="1.5"/>
+          <path d="M30 12 C20 12 14 20 14 28 C14 38 22 46 30 48 C38 46 46 38 46 28 C46 20 40 12 30 12Z" fill="none" stroke="#F06292" stroke-width="1.2"/>
+          <path d="M30 15 C30 15 32 28 30 44" fill="none" stroke="#4CAF50" stroke-width="1"/>
+          <path d="M30 24 C27 26 25 29 27 32" fill="none" stroke="#4CAF50" stroke-width="0.8"/>
+          <path d="M30 33 C33 32 34 30 33 28" fill="none" stroke="#4CAF50" stroke-width="0.8"/>
+          <circle cx="38" cy="18" r="3" fill="#F06292" opacity="0.6"/>
+        </svg>
+        <div class="logo-text-group">
+          <span class="logo-text-glow">GLOW</span>
+          <span class="logo-text-stop">STOP</span>
+        </div>
+      </a>
+      <nav class="nav-main" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="products.html" class="nav-link">Productos</a></li>
+        </ul>
+      </nav>
+      <div class="header-icons">
+        <button class="header-icon-btn" aria-label="Buscar productos" id="searchBtn">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="header-icon-btn" aria-label="Mi lista de deseos" id="wishlistBtn">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-count" id="wishlistCount">0</span>
+        </button>
+        <button class="header-icon-btn" aria-label="Carrito de compras" id="cartBtn">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link active">Home</a></li>
+        <li><a href="products.html" class="mobile-nav-link">Productos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay-inner">
+      <button class="search-close" id="searchClose">&times;</button>
+      <h2 class="search-title">¿Qué buscas?</h2>
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Ej: crema solar, sérum, mascarilla..." autocomplete="off">
+        <button class="search-go" id="searchGo">
+          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <div class="search-suggestions">
+        <span class="search-tag" data-query="solar">Protección Solar</span>
+        <span class="search-tag" data-query="serum">Sérum Anti-Acné</span>
+        <span class="search-tag" data-query="mascarilla">Mascarilla</span>
+        <span class="search-tag" data-query="pack">Packs</span>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar-header">
+      <h2>Tu Carrito</h2>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Tu carrito está vacío</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">0,00 €</span>
+      </div>
+      <button class="btn btn-primary cart-checkout" onclick="showNotification('Redirigiendo a pago seguro...')">Finalizar Compra</button>
+      <p class="cart-legal-note">Al proceder aceptas nuestros <a href="#legal" class="link-legal">Términos</a> y <a href="#legal" class="link-legal">Política de Devoluciones</a>.</p>
+    </div>
+  </div>
+  <div class="overlay-bg" id="overlayBg"></div>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="hero-badge">✨ Nuevo · Anti-Acné + SPF 50</span>
+          <h1 class="hero-title">Crema Solar <span class="highlight">SPF 50</span> Anti-Acné</h1>
+          <p class="hero-subtitle">Protección solar con tratamiento efectivo contra brotes de acné. Tonos adaptables para un acabado natural y uniforme.</p>
+          <p class="hero-price">25,00 €</p>
+          <div class="hero-buttons">
+            <a href="products.html" class="btn btn-primary">
+              Descubrir
+              <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <button class="btn btn-secondary" onclick="document.getElementById('tono-section').scrollIntoView({behavior:'smooth'})">
+              Comparar Tonos
+            </button>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-img-placeholder">
+            <img src="img_solar_spf50.png" 
+                 alt="Crema Solar Anti-Acné SPF50 Glow Stop" 
+                 style="width:100%;height:100%;object-fit:contain;border-radius:16px;"
+                 loading="eager">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tonos -->
+    <section class="tono-section" id="tono-section">
+      <h2 class="tono-title">Descubre tu tono perfecto</h2>
+      <p class="tono-subtitle">Disponible en 9 tonos para adaptarse a cualquier tipo de piel</p>
+      <div class="tono-palette">
+        <div class="tono-item"><div class="tono-swatch" style="background:#FDEBD0;" data-name="01 · Marfil" tabindex="0"></div><span class="tono-label">Marfil</span></div>
+        <div class="tono-item"><div class="tono-swatch" style="background:#F5CBA7;" data-name="02 · Nude Claro" tabindex="0"></div><span class="tono-label">Nude Claro</span></div>
+        <div class="tono-item"><div class="tono-swatch" style="background:#EDBB99;" data-name="03 · Beige Natural" tabindex="0"></div><span class="tono-label">Beige Natural</span></div>
+        <div class="tono-item"><div class="tono-swatch" style="background:#E8C4A0;" data-name="04 · Sand" tabindex="0"></div><span class="tono-label">Sand</span></div>
+        <div class="tono-item"><div class="tono-swatch" style="background:#D4A574;" data-name="05 · Dorado Medio" tabindex="0"></div><span class="tono-label">Dorado Medio</span></div>
+        <div class="tono-item"><div class="tono-swatch" style="background:#C19A6B;" data-name="06 · Miel" tabindex="0"></div><span class="tono-label">Miel</span></div>
+        <div class="tono-item"><div class="tono-swatch" style="background:#A67B5B;" data-name="07 · Toffee" tabindex="0"></div><span class="tono-label">Toffee</span></div>
+        <div class="tono-item"><div class="tono-swatch" style="background:#8B6914;" data-name="08 · Caoba" tabindex="0"></div><span class="tono-label">Caoba</span></div>
+        <div class="tono-item"><div class="tono-swatch" style="background:#5D4E37;" data-name="09 · Ébano" tabindex="0"></div><span class="tono-label">Ébano</span></div>
+      </div>
+      <div id="tonoSelected" class="tono-selected-msg" style="display:none;"></div>
+    </section>
+
+    <!-- Novedades -->
+    <section class="section novedades-section">
+      <h2 class="section-title">Novedades</h2>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div class="news-card-image" style="background-image:url('img_solar_collection.png');background-size:cover;background-position:center;"><span class="news-img-label">Antes / Después</span></div>
+          <div class="news-card-content">
+            <h3 class="news-card-title">Resultados visibles en 4 semanas</h3>
+            <p class="news-card-text">Nuestras clientas reportan hasta un 80% de reducción de brotes con uso continuado de nuestra crema solar anti-acné.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-card-image" style="background-image:url('img_holiday_pack.png');background-size:cover;background-position:center;"><span class="news-img-label">Nueva Colección</span></div>
+          <div class="news-card-content">
+            <h3 class="news-card-title">Pack Holiday Edition 2025</h3>
+            <p class="news-card-text">Edición limitada navideña con nuestros productos estrella en una presentación de lujo. El regalo perfecto.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-card-image" style="background-image:url('img_serum_gel.jpg');background-size:cover;background-position:center;"><span class="news-img-label">Ingredientes</span></div>
+          <div class="news-card-content">
+            <h3 class="news-card-title">Fórmula Botánica Certificada</h3>
+            <p class="news-card-text">Extracto de arcilla verde, ácido salicílico y niacinamida. Sin parabenos. Dermatológicamente testeado.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section class="section reviews-section">
+      <h2 class="section-title">Lo que dicen nuestras clientas</h2>
+      <div class="cards-grid">
+        <article class="review-card">
+          <div class="review-stars">
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text">"Llevaba años buscando algo así. Por fin una crema solar que no me irrita la piel con acné. El tono se adapta perfectamente."</p>
+          <p class="review-author">— Laura S., Barcelona</p>
+        </article>
+        <article class="review-card">
+          <div class="review-stars">
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text">"El mejor descubrimiento del año. Protege del sol, trata mi acné y me da color. Ya no necesito tres productos distintos."</p>
+          <p class="review-author">— Carmen T., Sevilla</p>
+        </article>
+        <article class="review-card">
+          <div class="review-stars">
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star empty" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text">"Por fin una crema solar que no me causa más granos. La uso diariamente y mi piel está mucho más calmada. Totalmente recomendada."</p>
+          <p class="review-author">— Ana R., Madrid</p>
+        </article>
+        <article class="review-card">
+          <div class="review-stars">
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text">"Lo recomendé a mi dermatóloga y me dijo que los ingredientes son perfectos para piel acneica. ¡Ahora lo recomienda a sus pacientes!"</p>
+          <p class="review-author">— María G., Valencia</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Textos Legales -->
+    <section class="section legal-section" id="legal">
+      <h2 class="section-title">Información Legal</h2>
+      <div class="legal-tabs">
+        <button class="legal-tab active" data-tab="aviso">Aviso Legal</button>
+        <button class="legal-tab" data-tab="privacidad">Privacidad</button>
+        <button class="legal-tab" data-tab="cookies">Cookies</button>
+        <button class="legal-tab" data-tab="condiciones">Condiciones de Venta</button>
+        <button class="legal-tab" data-tab="devoluciones">Devoluciones</button>
+      </div>
+      
+      <div class="legal-content active" id="tab-aviso">
+        <h3>Aviso Legal</h3>
+        <p><strong>Titular:</strong> Noa Vargas Romero — Glow Stop | <strong>Domicilio:</strong> Madrid, España | <strong>Contacto:</strong> hola@glowstop.es</p>
+        <p>En cumplimiento del artículo 10 de la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI-CE), GLOW STOP facilita la siguiente información. El acceso y uso de este sitio web implica la aceptación de las presentes condiciones. GLOW STOP se reserva el derecho de modificar el contenido del sitio en cualquier momento sin previo aviso.</p>
+        <p>Todos los contenidos de este sitio web (textos, fotografías, gráficos, imágenes, tecnología, software, enlaces y demás contenidos audiovisuales o sonoros, así como su diseño gráfico y códigos fuente) son propiedad intelectual de GLOW STOP o de terceros, sin que puedan entenderse cedidos al usuario ninguno de los derechos de explotación reconocidos por la normativa vigente en materia de propiedad intelectual.</p>
+      </div>
+
+      <div class="legal-content" id="tab-privacidad">
+        <h3>Política de Privacidad</h3>
+        <p>En cumplimiento del <strong>RGPD (UE) 2016/679</strong> y la <strong>LOPDGDD 3/2018</strong>, GLOW STOP informa:</p>
+        <p><strong>Responsable:</strong> Noa Vargas Romero — Glow Stop, Madrid, España. <strong>Finalidad:</strong> Gestión de pedidos, atención al cliente y comunicaciones comerciales (solo con consentimiento previo). <strong>Legitimación:</strong> Ejecución del contrato de compraventa y consentimiento explícito del usuario. <strong>Destinatarios:</strong> Los datos podrán comunicarse a empresas de transporte para gestión de envíos y a entidades financieras para gestión de pagos. No se cederán datos a terceros salvo obligación legal.</p>
+        <p><strong>Derechos:</strong> Puede ejercitar los derechos de acceso, rectificación, supresión, oposición, portabilidad y limitación del tratamiento enviando un correo a hola@glowstop.es adjuntando copia de su DNI. <strong>Conservación:</strong> Los datos se conservarán durante el tiempo necesario para la finalidad para la que se recabaron y para atender posibles responsabilidades.</p>
+        <p>Tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es) si considera que el tratamiento de sus datos no es adecuado.</p>
+      </div>
+
+      <div class="legal-content" id="tab-cookies">
+        <h3>Política de Cookies</h3>
+        <p>Este sitio web utiliza cookies para mejorar la experiencia de navegación. Al continuar navegando, acepta su uso conforme a la presente política.</p>
+        <p><strong>Tipos de cookies utilizadas:</strong></p>
+        <ul style="padding-left:1.5rem; margin:0.5rem 0;">
+          <li><strong>Técnicas (necesarias):</strong> Imprescindibles para el funcionamiento del sitio (carrito de compra, sesión).</li>
+          <li><strong>Analíticas:</strong> Recopilan información anónima sobre el uso del sitio para mejorarlo.</li>
+          <li><strong>Preferencias:</strong> Recuerdan sus configuraciones de navegación.</li>
+          <li><strong>Marketing:</strong> Solo se activan con su consentimiento explícito.</li>
+        </ul>
+        <p>Puede configurar su navegador para rechazar las cookies. Tenga en cuenta que esto puede afectar al funcionamiento del sitio. Para más información: <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>.</p>
+      </div>
+
+      <div class="legal-content" id="tab-condiciones">
+        <h3>Condiciones Generales de Venta</h3>
+        <p>Las presentes Condiciones regulan la relación contractual entre GLOW STOP y el usuario que realice una compra a través de esta plataforma, de acuerdo con el Real Decreto Legislativo 1/2007 y la normativa vigente en materia de comercio electrónico.</p>
+        <p><strong>Precios:</strong> Todos los precios incluyen IVA. GLOW STOP puede modificar precios en cualquier momento; los pedidos confirmados se facturan al precio vigente en el momento de la compra.</p>
+        <p><strong>Pago:</strong> Aceptamos tarjeta de crédito/débito (Visa, Mastercard, American Express). Todos los pagos se procesan mediante cifrado SSL. En ningún caso GLOW STOP almacenará los datos de su tarjeta.</p>
+        <p><strong>Envíos:</strong> Procesamos pedidos en 24-48 h laborables. Envío estándar: 3,95 €. Gratuito para pedidos superiores a 50 €. Plazo estimado: 3-5 días laborables en España peninsular. Canarias, Baleares, Ceuta y Melilla pueden tener plazos y tarifas diferenciados.</p>
+        <p><strong>Legislación:</strong> Las presentes Condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Madrid.</p>
+      </div>
+
+      <div class="legal-content" id="tab-devoluciones">
+        <h3>Política de Devoluciones</h3>
+        <p>En cumplimiento del <strong>Real Decreto Legislativo 1/2007</strong>, GLOW STOP garantiza el derecho de desistimiento en un plazo de <strong>14 días naturales</strong> desde la recepción del pedido, sin necesidad de justificación.</p>
+        <p><strong>Excepción importante:</strong> Por razones de higiene y protección de la salud, no se aceptarán devoluciones de productos cosméticos que hayan sido abiertos, usados o cuyo precinto haya sido retirado.</p>
+        <p><strong>Procedimiento:</strong></p>
+        <ol style="padding-left:1.5rem; margin:0.5rem 0;">
+          <li>Contacte con nosotros en hola@glowstop.es indicando número de pedido y motivo.</li>
+          <li>Le enviaremos instrucciones y, si aplica, etiqueta de envío prepagada.</li>
+          <li>Devuelva el producto en embalaje original, sin abrir, en perfectas condiciones.</li>
+          <li>Tras verificar el estado del producto, el reembolso se realiza en máximo 14 días.</li>
+        </ol>
+        <p><strong>Productos defectuosos:</strong> Contacte en 48 h desde la recepción. Procedemos a sustitución o reembolso sin coste adicional. Los gastos de devolución por error nuestro corren a nuestro cargo.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span>100% Originales</span></div>
+        <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Pago Seguro SSL</span></div>
+        <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Envío Gratis +50€</span></div>
+        <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Dermatológicamente Testeado</span></div>
+      </div>
+      <div class="footer-middle">
+        <div class="footer-section">
+          <h4>GLOW STOP</h4>
+          <p>Comprometidos con tu cuidado personal. Anti-acné con protección solar para pieles sensibles. Creado por Noa Vargas Romero.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Productos</h4>
+          <ul>
+            <li><a href="products.html?filter=solar">Protección Solar</a></li>
+            <li><a href="products.html?filter=acne">Cuidado Anti-Acné</a></li>
+            <li><a href="products.html?filter=packs">Packs Completos</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#legal" onclick="openLegalTab('aviso')">Aviso Legal</a></li>
+            <li><a href="#legal" onclick="openLegalTab('privacidad')">Política de Privacidad</a></li>
+            <li><a href="#legal" onclick="openLegalTab('cookies')">Política de Cookies</a></li>
+            <li><a href="#legal" onclick="openLegalTab('condiciones')">Condiciones de Venta</a></li>
+            <li><a href="#legal" onclick="openLegalTab('devoluciones')">Devoluciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contacto</h4>
+          <ul>
+            <li><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>hola@glowstop.es</li>
+            <li><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 11.9a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+34 900 123 456</li>
+            <li><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Madrid, España</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg class="icon" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+        <p>&copy; 2025 GLOW STOP · Noa Vargas Romero. Todos los derechos reservados.</p>
+        <p class="footer-legal-links">
+          <a href="#legal" onclick="openLegalTab('aviso')">Aviso Legal</a> · 
+          <a href="#legal" onclick="openLegalTab('privacidad')">Privacidad</a> · 
+          <a href="#legal" onclick="openLegalTab('cookies')">Cookies</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Banner -->
+  <div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-banner-content">
+      <p>Usamos cookies para mejorar tu experiencia. <a href="#legal" onclick="openLegalTab('cookies'); closeCookieBanner();">Más información</a>.</p>
+      <div class="cookie-banner-buttons">
+        <button class="btn btn-secondary btn-sm" onclick="manageCookies()">Gestionar</button>
+        <button class="btn btn-primary btn-sm" onclick="acceptCookies()">Aceptar todas</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
